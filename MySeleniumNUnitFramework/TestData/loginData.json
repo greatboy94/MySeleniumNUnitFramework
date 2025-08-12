@@ -1,0 +1,38 @@
+{
+  "LoginData": {
+    "validCredentials": [
+      {
+        "Email": "Daniel@gmail.com",
+        "Password": "123123"
+      }
+    ],
+
+    "validEmailInvalidPassword": [
+      {
+        "Email": "Daniel@gmail.com",
+        "Password": "123456"
+      }
+    ],
+
+    "invalidEmailValidPassword": [
+      {
+        "Email": "invaliduser@gmail.com",
+        "Password": "123123"
+      }
+    ],
+
+    "emptyEmail": [
+      {
+        "Email": "",
+        "Password": "123123"
+      }
+    ],
+
+    "emptyPassword": [
+      {
+        "Email": "Daniel@gmail.com",
+        "Password": ""
+      }
+    ]
+  }
+}
