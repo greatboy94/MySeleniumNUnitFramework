@@ -1,0 +1,20 @@
+version: '3.7'
+services:
+  selenium:
+    image: selenium/standalone-chrome
+    container_name: selenium-chrome
+    ports:
+      - "4444:4444"  # Expose Selenium Grid
+    shm_size: "2g"   # Increase shared memory for stability
+
+  test-runner:
+    image: myseleniumnunitframework  # Replace with your test image name
+    container_name: myseleniumnunitframework
+    depends_on:
+      - selenium
+    build:
+      context: .
+      dockerfile: Dockerfile   # This points to the Dockerfile, ensure it's named correctly
+    environment:
+      - SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub  # Set WebDriver URL
+    entrypoint: ["dotnet", "test"]  # Adjust for Python, Java, etc

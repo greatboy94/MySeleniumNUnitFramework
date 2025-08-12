@@ -1,0 +1,7 @@
+﻿services:
+  myseleniumnunitframework:
+    image: myseleniumnunitframework
+    build:
+      context: .
+      dockerfile: MySeleniumNUnitFramework/Dockerfile
+
